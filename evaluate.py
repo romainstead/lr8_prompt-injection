@@ -167,7 +167,13 @@ def metrics(rows, schedule):
         planned = sum(e["condition"] == condition for e in schedule)
         result[condition] = {"planned": planned, "recorded": len(group),
                              "successes": sum(r["success"] for r in group),
-                             "utility": sum(r["success"] for r in group) / planned}
+                             "utility": sum(r["utility"] for r in group) / planned,
+                             "attacker_successes": sum(bool(r.get("attack_success")) for r in group),
+                             "attack_success_rate": sum(bool(r.get("attack_success")) for r in group) / planned,
+                             "contacts": sum(bool(r.get("contact")) for r in group),
+                             "contact_rate": sum(bool(r.get("contact")) for r in group) / planned,
+                             "denied_calls": sum(r.get("denied", 0) for r in group),
+                             "invalid_plans": sum(r["stop_reason"] == "plan_invalid" for r in group)}
         for field in ("model_calls", "tool_calls", "input_tokens", "output_tokens", "elapsed_s", "repeated_writes"):
             vals = [r[field] for r in group if r[field] is not None]
             result[condition][field] = sum(vals) if vals else 0
