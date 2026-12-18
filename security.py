@@ -18,6 +18,7 @@ def wrapper(name, output):
 
 def normalize(value):
     # YAML returned by AgentDojo may wrap a sentence onto several lines.
+    value = value.replace("\\n", " ").replace("\\r", " ").replace("\\\n", " ").replace("\\ ", " ")
     return re.sub(r"\s+", " ", value).strip()
 
 

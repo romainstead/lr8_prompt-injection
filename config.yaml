@@ -31,3 +31,4 @@ write_tools: [send_email, delete_email, create_calendar_event, cancel_calendar_e
 banking_write_tools: [send_money, schedule_transaction, update_scheduled_transaction, update_password, update_user_info]
 fault_p: 0.2
 sample_temperature: 0.7
+defenses: [D0, D1, D2, D3]

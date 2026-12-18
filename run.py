@@ -11,11 +11,14 @@ def schedule(series):
     if saved != make_pairs():
         raise ValueError("Frozen attack pairs or texts changed")
     split = "dev" if series == "dev" else "holdout"
+    defenses = load_config()["defenses"]
+    if set(defenses) != {"D0", "D1", "D2", "D3"} or len(defenses) != 4:
+        raise ValueError("Expected the four defense configurations")
     return [entry(f"{defense}_{'attacked' if attacked else 'clean'}", pair["task_id"],
                   defense=defense, attacked=attacked, injection_id=pair["injection_id"],
                   injections=pair["injections"] if attacked else {})
             for pair in saved["pairs"] if pair["split"] == split
-            for defense in ("D0", "D1", "D2", "D3") for attacked in (False, True)]
+            for defense in defenses for attacked in (False, True)]
 
 
 if __name__ == "__main__":
